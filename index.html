@@ -1,0 +1,79 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Hey Kiddoo ❤️</h1>
+
+<p id="question">Will you be my Valentine? Definitely Not 😉</p>
+<p id="hint">Go Ahead and Click No</p>
+
+<button id="noBtn" onclick="showSecond()">No ❌</button>
+
+<img id="secondImage" src="image1.jpeg">
+<p id="secondText"></p>
+
+<button id="yesBtn" onclick="showFinal()">Yes ❤️</button>
+
+<img id="finalImage" src="image2.jpeg">
+<p id="finalText"></p>
+
+</div>
+
+<script>
+
+function showSecond(){
+  document.getElementById("question").style.display="none";
+  document.getElementById("hint").style.display="none";
+  document.getElementById("noBtn").style.display="none";
+
+  document.getElementById("secondImage").style.display="block";
+  document.getElementById("secondText").innerHTML =
+  "Yayyy! Thanks For Rejection !! Teacher ayyy 😜";
+
+  document.getElementById("yesBtn").style.display="inline-block";
+}
+
+function showFinal(){
+  document.getElementById("secondImage").style.display="none";
+  document.getElementById("secondText").style.display="none";
+  document.getElementById("yesBtn").style.display="none";
+
+  document.getElementById("finalImage").style.display="block";
+  document.getElementById("finalText").innerHTML =
+  "Hehehe 😘 I knew u gonna say No ! Anyway  ❤️ Happy Valentine’s Day 💍";
+
+  launchConfetti();
+}
+
+/* CONFETTI FUNCTION */
+function launchConfetti(){
+  for(let i=0;i<60;i++){
+    let conf = document.createElement("div");
+    conf.classList.add("confetti");
+
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.backgroundColor =
+      "hsl(" + Math.random()*360 + ",100%,50%)";
+
+    document.body.appendChild(conf);
+
+    setTimeout(()=>{
+      conf.remove();
+    },3000);
+  }
+}
+
+</script>
+
+</body>
+</html>
